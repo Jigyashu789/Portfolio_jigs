@@ -132,8 +132,22 @@ export async function answer(question, { useLLM, onStatus, onToken, onProgress }
     return { text: `I don't have that detail. Email Jigyashu at ${EMAIL} and he'll answer directly.`, sources: [], method };
   }
   if (useLLM) {
-    const text = await generate(question, top, onToken, onProgress);
-    return { text, sources: top, method, generated: true };
+    // Give the in-browser LLM 40 s after loading to start writing; otherwise
+    // fall back to the retrieved facts so the visitor never waits forever.
+    let started = false;
+    const gen = generate(question, top, (t) => { started = true; onToken(t); }, onProgress);
+    const timeout = new Promise((resolve) => {
+      const check = setInterval(async () => {
+        if (started) return clearInterval(check);
+        if (enginePromise && (await Promise.race([enginePromise.then(() => true), Promise.resolve(false)]))) {
+          clearInterval(check);
+          setTimeout(() => { if (!started) resolve(null); }, 40000);
+        }
+      }, 1000);
+    });
+    const text = await Promise.race([gen, timeout]);
+    if (text) return { text, sources: top, method, generated: true };
+    return { text: top[0].text + "\n\n(The in-browser LLM was too slow on this device, so this answer comes straight from retrieval.)", sources: [top[0]], method };
   }
   // Retrieval-only: return the best fact, plus the runner-up if it's close.
   const picks = [top[0]];
