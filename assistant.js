@@ -16,7 +16,7 @@ const KB = [
   { topic: "Looking for", text: "Jigyashu is looking for a remote machine learning or generative AI engineering role with a European team. He works on India time (UTC+5:30), which overlaps comfortably with European working hours, and has a 30-day notice period." },
   { topic: "Education", text: "Jigyashu has a B.Tech in Computer Science with a specialization in Artificial Intelligence and Machine Learning from VIT Bhopal (Vellore Institute of Technology), studied from September 2021 to August 2025, graduating with a CGPA of 7.99." },
   { topic: "Certifications", text: "Jigyashu is an AWS Certified Cloud Practitioner. He also completed Applied Machine Learning on Coursera and an Intro to SQL course." },
-  { topic: "Skills", text: "Jigyashu's skills: Python, SQL, machine learning with scikit-learn, Keras and PyTorch, Hugging Face Transformers, PEFT and LoRA fine-tuning, quantization with BitsAndBytes, LangChain, FAISS vector search, RAG, Streamlit, Next.js and AWS." },
+  { topic: "Skills", text: "Jigyashu's skills: Python, SQL, machine learning with scikit-learn, Keras and PyTorch, Hugging Face Transformers, PEFT and LoRA fine-tuning, quantization with BitsAndBytes, LangChain, vector databases and vector search with FAISS, embeddings, RAG, prompt engineering, Streamlit, Next.js and AWS cloud." },
   { topic: "RAG project", text: "Chat with multiple PDFs is a retrieval-augmented generation (RAG) app. It parses PDFs with PyPDF2, splits text into chunks with LangChain's CharacterTextSplitter, embeds chunks with SentenceTransformer, indexes them in FAISS for vector search, and answers questions with Hugging Face's Flan-T5 model. The interface is built in Streamlit. Code: github.com/Jigyashu789/Chat-with-Pdf" },
   { topic: "Fine-tuning project", text: "QuoteAI: Jigyashu fine-tuned Google's Gemma-2B model to generate quotes on a single free Colab T4 GPU. He loaded the model in 4-bit quantization with BitsAndBytes, trained small LoRA adapters with PEFT, and used TRL supervised fine-tuning in FP16 mixed precision on an English quotes dataset tokenized with Hugging Face Datasets. Code: github.com/Jigyashu789/Quote-Q-and-A" },
   { topic: "Why LoRA on one GPU", text: "Fully fine-tuning a 2-billion-parameter model needs more GPU memory than a free T4 has. Quantizing the frozen base model to 4 bits shrinks its memory, and LoRA trains only small low-rank adapter matrices instead of all the weights, so the whole fine-tune fits on one GPU." },
@@ -70,7 +70,9 @@ async function retrieve(question, onStatus) {
   let scores, method;
   if (extractor && kbVectors) {
     const q = (await extractor(question, { pooling: "mean", normalize: true })).tolist()[0];
-    scores = kbVectors.map((v) => v.reduce((s, x, i) => s + x * q[i], 0));
+    // Hybrid score: semantic similarity plus a small exact-keyword bonus.
+    const kw = keywordScores(question);
+    scores = kbVectors.map((v, j) => v.reduce((s, x, i) => s + x * q[i], 0) + 0.25 * kw[j]);
     method = "embeddings";
   } else {
     scores = keywordScores(question);
