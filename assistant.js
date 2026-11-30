@@ -8,7 +8,8 @@
 const TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2";
 const WEBLLM_URL = "https://esm.run/@mlc-ai/web-llm@0.2.84";
 const EMBED_MODEL = "Xenova/all-MiniLM-L6-v2";
-const LLM_MODEL = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+const LLM_F16 = "Qwen2.5-0.5B-Instruct-q4f16_1-MLC";
+const LLM_F32 = "Qwen2.5-0.5B-Instruct-q4f32_1-MLC"; // for GPUs without 16-bit shader support
 const EMAIL = "jigyashusaxena@gmail.com";
 
 const KB = [
@@ -91,8 +92,11 @@ export function webgpuAvailable() { return !!navigator.gpu; }
 function loadLLM(onProgress) {
   if (!enginePromise) {
     enginePromise = (async () => {
+      const adapter = await navigator.gpu?.requestAdapter();
+      if (!adapter) throw new Error("WebGPU adapter unavailable");
+      const model = adapter.features.has("shader-f16") ? LLM_F16 : LLM_F32;
       const webllm = await import(WEBLLM_URL);
-      return webllm.CreateMLCEngine(LLM_MODEL, {
+      return webllm.CreateMLCEngine(model, {
         initProgressCallback: (r) => onProgress?.(r.text || "Loading model…", r.progress ?? 0),
       });
     })().catch((e) => { enginePromise = null; throw e; });
