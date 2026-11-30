@@ -444,45 +444,79 @@ const io = new IntersectionObserver((entries) => {
 document.querySelectorAll("main section[id]").forEach((s) => io.observe(s));
 
 /* ======================================================================
-   Ask: resume-grounded assistant
+   Ask: in-browser assistant (open-source models, no API key)
    ====================================================================== */
 const log = $("#log"), form = $("#ask-form"), input = $("#q"), sendBtn = form.querySelector("button");
-const chatHistory = [];
+const useLLM = $("#use-llm"), note = $("#engine-note"), bar = $("#llm-progress");
+let assistant = null;
+const getAssistant = () => (assistant ||= import("/assistant.js"));
+
+if (!navigator.gpu) {
+  useLLM.disabled = true;
+  note.textContent = "Your browser doesn't support WebGPU, so answers come straight from retrieval. Recent Chrome or Edge on a laptop can run the in-browser LLM.";
+}
+// Start loading the small embedding model when the visitor gets near the section.
+new IntersectionObserver((es, obs) => {
+  if (es.some((e) => e.isIntersecting)) { obs.disconnect(); getAssistant().then((m) => m.warmUp()).catch(() => {}); }
+}, { rootMargin: "300px" }).observe($("#ask"));
+
 function addMessage(role, text) {
   const li = document.createElement("li");
   li.className = `msg ${role}`;
   li.innerHTML = `<span class="role"></span><p></p>`;
   li.firstChild.textContent = role === "user" ? "you" : "assistant";
-  li.lastChild.textContent = text;
+  li.children[1].textContent = text;
   log.appendChild(li);
   log.scrollTop = log.scrollHeight;
   return li;
+}
+function showSources(li, sources, method, generated) {
+  if (!sources.length) return;
+  const d = document.createElement("div");
+  d.className = "sources";
+  const how = generated ? "Qwen2.5-0.5B, from" : method === "embeddings" ? "Retrieved by MiniLM" : "Keyword match";
+  d.innerHTML = `<span></span>` + sources.map(() => "<span></span>").join("");
+  d.children[0].textContent = how;
+  sources.forEach((s, i) => { d.children[i + 1].textContent = method === "embeddings" ? `${s.topic} ${s.score.toFixed(2)}` : s.topic; });
+  li.appendChild(d);
 }
 async function ask(question) {
   question = question.trim();
   if (!question || sendBtn.disabled) return;
   addMessage("user", question);
-  chatHistory.push({ role: "user", content: question });
   input.value = "";
   sendBtn.disabled = true;
-  const li = addMessage("assistant", "Thinking…");
-  const out = li.lastChild;
+  const li = addMessage("assistant", "Searching…");
+  li.classList.add("status");
+  const out = li.children[1];
   try {
-    const res = await fetch("/api/chat", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ messages: chatHistory.slice(-10) }),
+    const m = await getAssistant();
+    const res = await m.answer(question, {
+      useLLM: useLLM.checked,
+      onStatus: (t) => { out.textContent = t; },
+      onProgress: (t, p) => {
+        bar.hidden = false;
+        bar.firstElementChild.style.width = `${Math.round(p * 100)}%`;
+        out.textContent = `Loading Qwen2.5-0.5B: ${Math.round(p * 100)}%`;
+        if (p >= 1) setTimeout(() => (bar.hidden = true), 600);
+      },
+      onToken: (t) => { li.classList.remove("status"); out.textContent = t; log.scrollTop = log.scrollHeight; },
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.reply) throw new Error(data.error || "No reply");
-    out.textContent = data.reply;
-    chatHistory.push({ role: "assistant", content: data.reply });
+    li.classList.remove("status");
+    out.textContent = res.text;
+    showSources(li, res.sources, res.method, res.generated);
   } catch (err) {
-    out.textContent = "The assistant couldn't answer just now. Try again, or email jigyashusaxena@gmail.com.";
+    console.error(err);
+    li.classList.remove("status");
     li.classList.add("error");
-    chatHistory.pop();
+    out.textContent = useLLM.checked
+      ? "The in-browser LLM couldn't start on this device. Turn it off to get answers from retrieval, or email jigyashusaxena@gmail.com."
+      : "The assistant couldn't answer just now. Try again, or email jigyashusaxena@gmail.com.";
+    bar.hidden = true;
   } finally {
     sendBtn.disabled = false;
     input.focus({ preventScroll: true });
+    log.scrollTop = log.scrollHeight;
   }
 }
 form.addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });

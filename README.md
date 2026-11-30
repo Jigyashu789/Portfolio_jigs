@@ -1,16 +1,20 @@
 # Jigyashu Saxena — portfolio
 
-A dependency-free portfolio: static HTML/CSS/JS plus one Vercel serverless function for the AI assistant.
+Live at https://portfolio-jigs.vercel.app
 
-- `index.html`, `styles.css`, `app.js` — the site. The hero streams a short bio token by token, the way an LLM decodes.
-- `api/chat.js` — resume-grounded assistant using the Gemini REST API.
+A dependency-free static site (HTML, CSS, vanilla JS). No build step, no server, no API keys.
 
-## Deploy on Vercel
+- `index.html`, `styles.css`, `app.js`: the site. Token-streaming hero with attention arcs, a project embedding map with case studies, a model card, timeline, writing, command palette (Ctrl/Cmd K) and light/dark themes.
+- `assistant.js`: the "Ask about my work" assistant, running fully in the visitor's browser with open-source models:
+  - **Retrieval (always on):** [`Xenova/all-MiniLM-L6-v2`](https://huggingface.co/Xenova/all-MiniLM-L6-v2) via [Transformers.js](https://github.com/huggingface/transformers.js) embeds the question and a small knowledge base and returns the closest facts by cosine similarity. Falls back to keyword search if the model can't load.
+  - **Generation (opt-in):** `Qwen2.5-0.5B-Instruct` via [WebLLM](https://github.com/mlc-ai/web-llm) runs on the visitor's GPU (WebGPU) and writes an answer from the retrieved facts only.
 
-1. Import this repo in Vercel (framework preset: **Other**, no build command).
-2. Add the environment variable `GEMINI_API_KEY` (get one at aistudio.google.com/app/apikey).
-3. Optional: `GEMINI_MODEL` to change the model (default `gemini-2.5-flash`).
+## Deploy
+
+Vercel picks it up automatically on every push to `main` (`vercel.json` sets the framework to none, with no build command).
 
 ## Edit content
 
-Bio, projects and timeline live in `index.html`. Facts the assistant may use live in the `PROFILE` string in `api/chat.js`; keep the two in sync.
+Page content lives in `index.html` and the `PROJECTS` array in `app.js`. The facts the assistant can use live in the `KB` array in `assistant.js`; keep them in sync with the page.
+
+The previous Next.js version is on the `legacy-nextjs` branch.

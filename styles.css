@@ -280,6 +280,17 @@ dialog::backdrop { background: rgba(10, 16, 34, .55); backdrop-filter: blur(3px)
 }
 .ask-form input:focus { border-color: var(--cobalt); outline: none; }
 
+/* Assistant engine controls */
+.engine { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--rule); }
+.switch { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; cursor: pointer; }
+.switch input { width: 1.1rem; height: 1.1rem; accent-color: var(--cobalt); }
+.engine-note { margin: .35rem 0 0; color: var(--slate); font-size: .9rem; max-width: 60ch; }
+.progress { margin-top: .75rem; height: 6px; border-radius: 999px; background: var(--rule); overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--cobalt), var(--amber)); transition: width .3s ease; }
+.sources { margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .35rem; font: 400 .78rem var(--mono); color: var(--slate); }
+.sources span { padding: .1rem .45rem; border: 1px solid var(--rule); border-radius: 6px; }
+.msg.status p { color: var(--slate); font-style: italic; }
+
 /* ---------- Contact ---------- */
 .contact { padding: clamp(5rem, 11vw, 9rem) var(--edge) 3rem; }
 .contact p { color: var(--slate); margin: 0 0 1.5rem; }

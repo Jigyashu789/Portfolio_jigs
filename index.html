@@ -192,7 +192,7 @@
     <!-- ASK -->
     <section class="ask" id="ask" aria-labelledby="ask-title">
       <h2 id="ask-title">Ask about my work</h2>
-      <p class="lede">This assistant answers from my resume using Gemini. If it doesn't know something, it says so instead of guessing.</p>
+      <p class="lede">This assistant runs entirely in your browser with open-source models. An embedding model finds the facts from my resume that match your question, the same retrieval step as my RAG project. No API key, no server, and nothing you type leaves your device.</p>
       <div class="chat">
         <ol id="log" class="log" aria-live="polite"></ol>
         <div class="suggest" id="suggest">
@@ -205,8 +205,17 @@
           <input id="q" name="q" autocomplete="off" placeholder="Ask a question" maxlength="500" required>
           <button type="submit" class="btn primary">Send</button>
         </form>
+        <div class="engine">
+          <label class="switch">
+            <input type="checkbox" id="use-llm">
+            <span>Write answers with an LLM in my browser</span>
+          </label>
+          <p class="engine-note" id="engine-note">Downloads Qwen2.5-0.5B (about 300 MB, once) and runs it on your GPU with WebLLM. Needs a browser with WebGPU, such as recent Chrome or Edge.</p>
+          <div class="progress" id="llm-progress" hidden><span></span></div>
+        </div>
       </div>
     </section>
+
   </main>
 
   <footer class="contact" id="contact">
