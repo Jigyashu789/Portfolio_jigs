@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jigyashu Saxena — AI/ML Engineer</title>
+  <meta name="description" content="AI/ML engineer building LLM applications: RAG pipelines, LoRA fine-tuning and AI agents. Open to remote roles with European teams.">
+  <meta property="og:title" content="Jigyashu Saxena — AI/ML Engineer">
+  <meta property="og:description" content="LLM applications, RAG pipelines, LoRA fine-tuning and AI agents.">
+  <meta name="theme-color" content="#EEF1F6">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213D'/><text x='16' y='22' font-family='monospace' font-size='15' fill='%23E0A21B' text-anchor='middle'>js</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;
+      else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="decode-bar" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#top">jigyashu.saxena</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#model-card">Model card</a>
+      <a href="#path">Path</a>
+      <a href="#ask">Ask</a>
+    </nav>
+    <div class="tools">
+      <button class="kbd-btn" id="open-palette" type="button" aria-label="Open command menu">
+        <span>Jump to</span><kbd id="kbd-hint">Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="sr-only">Jigyashu Saxena, AI/ML engineer</h1>
+      <div class="turn prompt">
+        <span class="role">user</span>
+        <p>Who is Jigyashu Saxena?</p>
+      </div>
+      <div class="turn completion">
+        <span class="role">model</span>
+        <div class="stream-wrap">
+          <svg class="attn" id="attn" aria-hidden="true"></svg>
+          <p id="stream" class="stream"></p>
+        </div>
+        <p class="stream-fallback" id="stream-fallback">Jigyashu Saxena is an AI/ML engineer who builds LLM applications: retrieval pipelines, LoRA fine-tuned models and small AI agents. He graduated in computer science (AI &amp; ML) from VIT in 2025 and is looking for a remote ML or GenAI role with a European team.</p>
+      </div>
+      <div class="meter">
+        <span id="tok-count" aria-hidden="true">0 tokens</span>
+        <span class="hint" id="attn-hint">Hover a word to see what it attends to</span>
+        <button id="replay" type="button" class="text-btn">Replay</button>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="https://drive.google.com/file/d/1XKHQeWyywIQPB4CAOBnjzyPau3JKIYk9/view" target="_blank" rel="noopener">Download resume</a>
+        <a class="btn" href="#work">See my work</a>
+        <a class="btn ghost" href="#ask">Ask my AI assistant</a>
+      </div>
+    </section>
+
+    <!-- WORK: embedding map -->
+    <section class="work" id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Things I've built, mapped by what they do</h2>
+      <p class="lede">Each project sits where its description would land in an embedding space: closer together means more similar work. Pick a point to open the case study, or use the list.</p>
+
+      <div class="map-layout">
+        <figure class="map" aria-label="Project map">
+          <svg id="map" viewBox="0 0 600 420" role="group" aria-label="Projects plotted by similarity"></svg>
+          <figcaption>
+            <span><i class="dot d-retrieval"></i>Retrieval</span>
+            <span><i class="dot d-training"></i>Training</span>
+            <span><i class="dot d-product"></i>Product</span>
+            <span><i class="dot d-classic"></i>Classic ML</span>
+          </figcaption>
+        </figure>
+        <ol class="project-list" id="project-list"></ol>
+      </div>
+    </section>
+
+    <!-- MODEL CARD -->
+    <section class="card-section" id="model-card" aria-labelledby="mc-title">
+      <h2 id="mc-title">Model card</h2>
+      <p class="lede">ML models ship with a model card that says what they're for, what they were trained on and where they fall short. Here's mine.</p>
+      <article class="model-card">
+        <header class="mc-head">
+          <div>
+            <p class="mc-name">jigyashu-saxena</p>
+            <p class="mc-sub">AI/ML engineer, release 2025, open to remote work with European teams</p>
+          </div>
+          <span class="status"><i></i>Available</span>
+        </header>
+        <dl class="mc-grid">
+          <div>
+            <dt>Intended use</dt>
+            <dd>Building LLM features end to end: retrieval pipelines, fine-tuning small open models, wiring models into web products, and explaining how it all works to a team.</dd>
+          </div>
+          <div>
+            <dt>Training data</dt>
+            <dd>B.Tech in Computer Science (AI &amp; ML), VIT Bhopal, 2021–2025. AWS Certified Cloud Practitioner. Applied Machine Learning (Coursera). An ML internship and a stack of side projects.</dd>
+          </div>
+          <div>
+            <dt>Capabilities</dt>
+            <dd>
+              <ul class="chips">
+                <li>Python</li><li>SQL</li><li>PyTorch / Keras</li><li>scikit-learn</li><li>Hugging Face Transformers</li><li>PEFT · LoRA</li><li>Quantization</li><li>LangChain</li><li>FAISS</li><li>RAG</li><li>Streamlit</li><li>Next.js</li><li>AWS</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Evaluation</dt>
+            <dd>
+              <table class="evals">
+                <tr><th scope="row">Forecasting accuracy (internship)</th><td>+25%</td></tr>
+                <tr><th scope="row">DBPH Hackathon, MNIT Bhopal</th><td>State winner</td></tr>
+                <tr><th scope="row">DBPH national round, IIT BHU</th><td>Finalist</td></tr>
+                <tr><th scope="row">Pan India G20 Debate, IIT Indore</th><td>Zone winner</td></tr>
+                <tr><th scope="row">Fine-tuning a 2B model on one T4 GPU</th><td>Done</td></tr>
+              </table>
+            </dd>
+          </div>
+          <div>
+            <dt>Known limitations</dt>
+            <dd>Early career: real experience comes from an internship and projects, not years in production. Still training on large-scale MLOps and serving models under heavy traffic, and learning fast.</dd>
+          </div>
+          <div>
+            <dt>How to run</dt>
+            <dd>Remote, India time (UTC+5:30), with a comfortable overlap with European working hours. 30-day notice period.</dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- PATH -->
+    <section class="path" id="path" aria-labelledby="path-title">
+      <h2 id="path-title">How I got here</h2>
+      <ol class="timeline">
+        <li>
+          <time>2021 – 2025</time>
+          <div><h3>B.Tech, Computer Science (AI &amp; ML)</h3>
+          <p>VIT Bhopal. Specialised in AI and machine learning, CGPA 7.99.</p></div>
+        </li>
+        <li>
+          <time>2023</time>
+          <div><h3>Hackathon: dark-pattern detector</h3>
+          <p>Led a Chrome extension that flags manipulative design on shopping sites. Won the state round of the DBPH Hackathon at MNIT Bhopal and reached the national round at IIT BHU.</p></div>
+        </li>
+        <li>
+          <time>Jun – Aug 2024</time>
+          <div><h3>ML intern, Internship Studio</h3>
+          <p>Built a forecasting pipeline for video-ad views with Python, Keras and scikit-learn; feature engineering lifted prediction accuracy by 25%.</p></div>
+        </li>
+        <li>
+          <time>Jul 2024 – Apr 2025</time>
+          <div><h3>GenAI projects</h3>
+          <p>RAG over PDFs, LoRA fine-tuning of Gemma-2B, and an AI SaaS capstone with agents and role-based access.</p></div>
+        </li>
+        <li>
+          <time>Dec 2025 – Apr 2026</time>
+          <div><h3>Associate, Nation With Namo</h3>
+          <p>Ran operations and data tracking for campaigns across 21 constituencies: structured reporting, logistics workflows and progress tracking.</p></div>
+        </li>
+        <li class="now">
+          <time>Now</time>
+          <div><h3>Back to building with AI</h3>
+          <p>Writing a daily series on how LLMs work, and looking for a remote ML or GenAI role.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- WRITING -->
+    <section class="writing" id="writing" aria-labelledby="writing-title">
+      <h2 id="writing-title">30 days inside an LLM</h2>
+      <p class="lede">A daily LinkedIn series that explains language models from the inside, one mechanism at a time, with the papers and talks behind each idea.</p>
+      <ol class="series">
+        <li><span class="day">Day 1</span><span>What an LLM is actually doing: compression and next-token prediction, not a database lookup</span></li>
+        <li><span class="day">Day 2</span><span>Why guessing the next subword leads to emergent reasoning</span></li>
+        <li class="more"><span class="day">Day 3+</span><span>Tokenizers, attention, fine-tuning and retrieval, coming daily</span></li>
+      </ol>
+      <a class="btn" href="https://www.linkedin.com/in/jigyashusaxena/recent-activity/all/" target="_blank" rel="noopener">Follow the series on LinkedIn</a>
+    </section>
+
+    <!-- ASK -->
+    <section class="ask" id="ask" aria-labelledby="ask-title">
+      <h2 id="ask-title">Ask about my work</h2>
+      <p class="lede">This assistant answers from my resume using Gemini. If it doesn't know something, it says so instead of guessing.</p>
+      <div class="chat">
+        <ol id="log" class="log" aria-live="polite"></ol>
+        <div class="suggest" id="suggest">
+          <button type="button">How did you fine-tune Gemma-2B on one GPU?</button>
+          <button type="button">What kind of role are you looking for?</button>
+          <button type="button">Walk me through your RAG pipeline</button>
+        </div>
+        <form id="ask-form" class="ask-form">
+          <label for="q" class="sr-only">Your question</label>
+          <input id="q" name="q" autocomplete="off" placeholder="Ask a question" maxlength="500" required>
+          <button type="submit" class="btn primary">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <h2>Let's build something</h2>
+    <p>Hiring for an ML or GenAI role? Email is the fastest way to reach me.</p>
+    <div class="contact-row">
+      <a class="mail" href="mailto:jigyashusaxena@gmail.com">jigyashusaxena@gmail.com</a>
+      <button class="text-btn" id="copy-mail" type="button">Copy</button>
+    </div>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/jigyashusaxena" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/Jigyashu789" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://drive.google.com/file/d/1XKHQeWyywIQPB4CAOBnjzyPau3JKIYk9/view" target="_blank" rel="noopener">Resume</a></li>
+    </ul>
+    <p class="colophon">Hand-built with HTML, CSS and vanilla JavaScript. No framework, no tracking.</p>
+  </footer>
+
+  <!-- Case study dialog -->
+  <dialog class="case" id="case" aria-labelledby="case-title">
+    <div class="case-inner">
+      <button class="icon-btn close" type="button" id="case-close" aria-label="Close case study">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="case-kind" id="case-kind"></p>
+      <h2 id="case-title"></h2>
+      <div id="case-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="Command menu">
+    <input id="palette-input" type="text" placeholder="Jump to a section or project" autocomplete="off" aria-controls="palette-list">
+    <ul id="palette-list" role="listbox"></ul>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
