@@ -28,7 +28,7 @@ const KB = [
   { topic: "Debate", text: "Jigyashu won the Central Zone round of the Pan India G20 Debate Competition at IIT Indore and was a finalist at IIT Hyderabad." },
   { topic: "Writing", text: "Jigyashu writes a daily LinkedIn series explaining how large language models work from the inside, starting with next-token prediction, with links to the papers and talks behind each idea." },
   { topic: "Other projects", text: "Jigyashu's GitHub also has machine-learning notebooks for brain-tumour detection and fraud detection." },
-  { topic: "This assistant", text: "This assistant runs entirely in your browser with open-source models. It embeds your question with all-MiniLM-L6-v2 through transformers.js and looks up the closest facts from this page. Optionally, Qwen2.5-0.5B-Instruct runs on your GPU through WebLLM to write the answer. No API key or server is involved." },
+  { topic: "This assistant", text: "How this chatbot works: this assistant runs entirely in your browser with open-source models. It embeds your question with all-MiniLM-L6-v2 through transformers.js and looks up the closest facts from this page. Optionally, Qwen2.5-0.5B-Instruct runs on your GPU through WebLLM to write the answer. No API key or server is involved." },
   { topic: "Contact", text: `You can reach Jigyashu by email at ${EMAIL}, on LinkedIn at linkedin.com/in/jigyashusaxena, and on GitHub at github.com/Jigyashu789.` },
 ];
 
