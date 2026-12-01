@@ -48,6 +48,11 @@ a:hover { color: var(--ink); }
 .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .5rem 1rem; z-index: 20; }
 .skip:focus { left: 1rem; top: 1rem; }
 
+/* Interactive dot field behind everything */
+#field { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+body { background: transparent; }
+html { background: var(--paper); transition: background-color .3s ease; }
+
 /* Decoding progress bar, driven by scroll where supported */
 .decode-bar {
   position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 10;
