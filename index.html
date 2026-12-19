@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jigyashu Saxena — AI/ML Engineer</title>
-  <meta name="description" content="AI/ML engineer building LLM applications: RAG pipelines, LoRA fine-tuning and AI agents. Open to remote roles with European teams.">
+  <meta name="description" content="AI/ML engineer who ships LLM products: a verifiable legal RAG assistant, an electricity-price forecaster for EV fleets and an on-device dark-pattern detector, all live. Open to remote ML and GenAI roles.">
   <meta property="og:title" content="Jigyashu Saxena — AI/ML Engineer">
   <meta property="og:description" content="LLM applications, RAG pipelines, LoRA fine-tuning and AI agents.">
   <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script>
-    try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t;
+    try { const t = localStorage.getItem("theme"); if (["light", "dark", "green"].includes(t)) document.documentElement.dataset.theme = t;
       else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark"; } catch (e) {}
   </script>
 </head>
@@ -33,6 +33,7 @@
   <header class="top">
     <a class="brand" href="#top">jigyashu.saxena</a>
     <nav aria-label="Sections">
+      <a href="#live">Live</a>
       <a href="#work">Work</a>
       <a href="#model-card">Model card</a>
       <a href="#path">Path</a>
@@ -42,9 +43,17 @@
       <button class="kbd-btn" id="open-palette" type="button" aria-label="Open command menu">
         <span>Jump to</span><kbd id="kbd-hint">Ctrl K</kbd>
       </button>
-      <button class="icon-btn" id="theme" type="button" aria-label="Switch to dark theme">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
-      </button>
+      <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+        <button type="button" role="radio" data-theme-opt="light" aria-checked="false" aria-label="Light theme" title="Light">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-opt="dark" aria-checked="false" aria-label="Dark theme" title="Dark">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-opt="green" aria-checked="false" aria-label="Green Tech theme" title="Green Tech">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4M10 10h4v4h-4z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -62,7 +71,7 @@
           <svg class="attn" id="attn" aria-hidden="true"></svg>
           <p id="stream" class="stream"></p>
         </div>
-        <p class="stream-fallback" id="stream-fallback">Jigyashu Saxena is an AI/ML engineer who builds LLM applications: retrieval pipelines, LoRA fine-tuned models and small AI agents. He graduated in computer science (AI &amp; ML) from VIT in 2025 and is looking for a remote ML or GenAI role with a European team.</p>
+        <p class="stream-fallback" id="stream-fallback">Jigyashu Saxena is an AI/ML engineer who ships LLM products: a legal RAG assistant, an energy price forecaster and a dark-pattern detector, all live. He graduated in computer science (AI &amp; ML) from VIT in 2025 and is looking for a remote ML or GenAI role.</p>
       </div>
       <div class="meter">
         <span id="tok-count" aria-hidden="true">0 tokens</span>
@@ -71,14 +80,70 @@
       </div>
       <div class="hero-actions">
         <a class="btn primary" href="https://drive.google.com/file/d/1XKHQeWyywIQPB4CAOBnjzyPau3JKIYk9/view" target="_blank" rel="noopener">Download resume</a>
-        <a class="btn" href="#work">See my work</a>
+        <a class="btn" href="#live">See live projects</a>
         <a class="btn ghost" href="#ask">Ask my AI assistant</a>
+      </div>
+    </section>
+
+    <!-- LIVE NOW -->
+    <section class="live" id="live" aria-labelledby="live-title">
+      <h2 id="live-title">Shipped and running right now</h2>
+      <p class="lede">Three products you can open and use today. Each one is deployed, tested and measured, with the code on GitHub.</p>
+      <div class="live-grid">
+        <article class="live-card" style="--c: var(--cobalt)">
+          <header><span class="live-tag"><i></i>Live</span><span class="live-kind">Verifiable RAG</span></header>
+          <h3>Indian Legal Copilot</h3>
+          <p>Answers questions on India's new criminal laws (BNS, BNSS, BSA) with exact section citations, and refuses when the evidence is weak.</p>
+          <dl class="kpis">
+            <div><dt>Hit@1</dt><dd>92.5%</dd></div>
+            <div><dt>MRR</dt><dd>0.954</dd></div>
+            <div><dt>Out-of-scope refused</dt><dd>95%</dd></div>
+          </dl>
+          <p class="live-stack">Hybrid BM25 + dense search, cross-encoder re-ranking, FastAPI, MCP, Streamlit</p>
+          <div class="live-actions">
+            <a class="btn primary" href="https://indian-legal-copilot.streamlit.app" target="_blank" rel="noopener">Open live demo</a>
+            <a class="btn" href="https://github.com/Jigyashu789/indian-legal-copilot" target="_blank" rel="noopener">Code</a>
+            <button class="text-btn" type="button" data-case="legal">Case study</button>
+          </div>
+        </article>
+        <article class="live-card" style="--c: var(--teal)">
+          <header><span class="live-tag"><i></i>Live</span><span class="live-kind">Forecasting product</span></header>
+          <h3>GridPulse</h3>
+          <p>Day-ahead electricity price forecasts for 15 European markets, with an EV-fleet charging planner that moves load to the cheapest hours.</p>
+          <dl class="kpis">
+            <div><dt>Lower error vs baseline</dt><dd>up to 34%</dd></div>
+            <div><dt>Energy cost saved</dt><dd>27.6%</dd></div>
+            <div><dt>Interval coverage</dt><dd>78.3%</dd></div>
+          </dl>
+          <p class="live-stack">Quantile gradient boosting, conformal calibration, min-cost flow, GitHub Actions, Vercel</p>
+          <div class="live-actions">
+            <a class="btn primary" href="https://gridpulse-ev.vercel.app" target="_blank" rel="noopener">Open live demo</a>
+            <a class="btn" href="https://github.com/Jigyashu789/gridpulse" target="_blank" rel="noopener">Code</a>
+            <button class="text-btn" type="button" data-case="gridpulse">Case study</button>
+          </div>
+        </article>
+        <article class="live-card" style="--c: var(--rose)">
+          <header><span class="live-tag"><i></i>Live</span><span class="live-kind">NLP product</span></header>
+          <h3>Dark Pattern Buster</h3>
+          <p>A web app, API and Chrome extension that flag fake urgency, false scarcity and other manipulative design on shopping sites.</p>
+          <dl class="kpis">
+            <div><dt>Detection accuracy</dt><dd>96.8%</dd></div>
+            <div><dt>Macro-F1, 7 classes</dt><dd>0.823</dd></div>
+            <div><dt>Runs on-device</dt><dd>JS port</dd></div>
+          </dl>
+          <p class="live-stack">TF-IDF + logistic regression, JavaScript inference, Chrome extension, Vercel serverless</p>
+          <div class="live-actions">
+            <a class="btn primary" href="https://dark-pattern-buster.vercel.app" target="_blank" rel="noopener">Open live demo</a>
+            <a class="btn" href="https://github.com/Jigyashu789/team-all-n-beyond-dbph-hackathon-submission" target="_blank" rel="noopener">Code</a>
+            <button class="text-btn" type="button" data-case="dark">Case study</button>
+          </div>
+        </article>
       </div>
     </section>
 
     <!-- WORK: embedding map -->
     <section class="work" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Things I've built, mapped by what they do</h2>
+      <h2 id="work-title">Everything I've built, mapped by what they do</h2>
       <p class="lede">Each project sits where its description would land in an embedding space: closer together means more similar work. Pick a point to open the case study, or use the list.</p>
 
       <div class="map-layout">
@@ -110,7 +175,7 @@
         <dl class="mc-grid">
           <div>
             <dt>Intended use</dt>
-            <dd>Building LLM features end to end: retrieval pipelines, fine-tuning small open models, wiring models into web products, and explaining how it all works to a team.</dd>
+            <dd>Shipping LLM and ML features end to end: retrieval pipelines with citations, forecasting models with honest uncertainty, fine-tuning small open models, and deploying them as real products with tests and CI.</dd>
           </div>
           <div>
             <dt>Training data</dt>
@@ -120,7 +185,7 @@
             <dt>Capabilities</dt>
             <dd>
               <ul class="chips">
-                <li>Python</li><li>SQL</li><li>PyTorch / Keras</li><li>scikit-learn</li><li>Hugging Face Transformers</li><li>PEFT · LoRA</li><li>Quantization</li><li>LangChain</li><li>FAISS</li><li>RAG</li><li>Streamlit</li><li>Next.js</li><li>AWS</li>
+                <li>Python</li><li>SQL</li><li>PyTorch / Keras</li><li>scikit-learn</li><li>Hugging Face Transformers</li><li>PEFT · QLoRA</li><li>RAG · hybrid search</li><li>Re-ranking</li><li>LangChain</li><li>FAISS</li><li>Time-series forecasting</li><li>Conformal prediction</li><li>FastAPI</li><li>MCP</li><li>Docker</li><li>GitHub Actions</li><li>Streamlit</li><li>Vercel</li><li>AWS</li>
               </ul>
             </dd>
           </div>
@@ -128,6 +193,9 @@
             <dt>Evaluation</dt>
             <dd>
               <table class="evals">
+                <tr><th scope="row">Legal RAG, Hit@1 on 113 questions</th><td>92.5%</td></tr>
+                <tr><th scope="row">GridPulse, energy cost saved in backtest</th><td>27.6%</td></tr>
+                <tr><th scope="row">Dark-pattern detection accuracy</th><td>96.8%</td></tr>
                 <tr><th scope="row">Forecasting accuracy (internship)</th><td>+25%</td></tr>
                 <tr><th scope="row">DBPH Hackathon, MNIT Bhopal</th><td>State winner</td></tr>
                 <tr><th scope="row">DBPH national round, IIT BHU</th><td>Finalist</td></tr>
@@ -138,7 +206,7 @@
           </div>
           <div>
             <dt>Known limitations</dt>
-            <dd>Early career: real experience comes from an internship and projects, not years in production. Still training on large-scale MLOps and serving models under heavy traffic, and learning fast.</dd>
+            <dd>Early career: experience comes from an internship and shipped projects, not years on a large production team. Still training on large-scale MLOps and serving models under heavy traffic, and learning fast.</dd>
           </div>
           <div>
             <dt>How to run</dt>
@@ -160,7 +228,7 @@
         <li>
           <time>2023</time>
           <div><h3>Hackathon: dark-pattern detector</h3>
-          <p>Led a Chrome extension that flags manipulative design on shopping sites. Won the state round of the DBPH Hackathon at MNIT Bhopal and reached the national round at IIT BHU.</p></div>
+          <p>Led a Chrome extension that flags manipulative design on shopping sites. Won the state round of the DBPH Hackathon at MNIT Bhopal and reached the national round at IIT BHU. Rebuilt in 2026 as Dark Pattern Buster.</p></div>
         </li>
         <li>
           <time>Jun – Aug 2024</time>
@@ -177,10 +245,15 @@
           <div><h3>Associate, Nation With Namo</h3>
           <p>Ran operations and data tracking for campaigns across 21 constituencies: structured reporting, logistics workflows and progress tracking.</p></div>
         </li>
+        <li>
+          <time>Dec 2026</time>
+          <div><h3>Shipped three live AI products</h3>
+          <p>Indian Legal Copilot (verifiable RAG), GridPulse (electricity-price forecasting for EV fleets) and Dark Pattern Buster (on-device NLP), each deployed with tests, evaluation and CI.</p></div>
+        </li>
         <li class="now">
           <time>Now</time>
-          <div><h3>Back to building with AI</h3>
-          <p>Writing a daily series on how LLMs work, and looking for a remote ML or GenAI role.</p></div>
+          <div><h3>Building, writing, and looking for my next role</h3>
+          <p>Adding features to GridPulse, writing a daily series on how LLMs work, and looking for a remote ML or GenAI role.</p></div>
         </li>
       </ol>
     </section>

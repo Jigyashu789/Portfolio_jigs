@@ -9,8 +9,73 @@ const COLORS = { retrieval: "var(--cobalt)", training: "var(--amber)", product: 
 
 const PROJECTS = [
   {
+    id: "legal", title: "Indian Legal Copilot", kind: "Verifiable RAG, live", group: "retrieval", live: "https://indian-legal-copilot.streamlit.app",
+    x: 215, y: 150, sum: "Cited answers on India's new criminal laws: 92.5% Hit@1, 95% of out-of-scope questions refused.",
+    problem: "India replaced the IPC, CrPC and Evidence Act with the BNS, BNSS and BSA in 2024. People still search with old section numbers, and a general chatbot will confidently invent sections that don't exist.",
+    approach: [
+      "Split the BNS, BNSS, BSA and the Constitution into 1,688 section-level chunks, so every answer can point to an exact section.",
+      "Hybrid retrieval: BM25 keyword search plus dense embeddings (bge-small), merged with reciprocal rank fusion and re-ranked by a cross-encoder.",
+      "A router maps old IPC/CrPC references to their new sections, and a citation validator rejects answers that cite something the retriever didn't return.",
+      "A calibrated refusal threshold: when the evidence is weak, it says so instead of guessing.",
+      "Hindi and Hinglish queries, an FIR document converter, FastAPI endpoints, a 5-tool MCP server, a fully local Ollama mode and a CI quality gate.",
+    ],
+    result: "92.5% Hit@1 and 100% Hit@5 (MRR 0.954) on a 113-question test set, up from 48.4% Hit@1 with BM25 alone. 95% of out-of-scope questions are declined while only 1.9% of answerable ones are wrongly refused.",
+    arch: [["Question", "EN / Hindi"], ["Router", "IPC to BNS"], ["Hybrid search", "BM25 + bge"], ["Re-rank", "cross-encoder"], ["Cited answer", "validated"]],
+    stack: "Python, PyTorch, sentence-transformers, BM25, FastAPI, Docker, MCP, Streamlit",
+    links: [["Open live demo", "https://indian-legal-copilot.streamlit.app"], ["View code on GitHub", "https://github.com/Jigyashu789/indian-legal-copilot"]],
+    related: ["rag", "gridpulse"],
+  },
+  {
+    id: "gridpulse", title: "GridPulse", kind: "Forecasting product, live", group: "product", live: "https://gridpulse-ev.vercel.app",
+    x: 315, y: 355, sum: "Day-ahead power prices for 15 European markets and an EV-fleet charging planner: 27.6% lower energy cost.",
+    problem: "Electricity prices swing hour by hour. EV fleets and depots that charge at the wrong time pay far more than they need to, and they need a forecast they can trust, not just a single number.",
+    approach: [
+      "A daily GitHub Actions pipeline pulls live price and weather data for 15 European day-ahead markets and retrains quantile gradient-boosting models (P10 / P50 / P90) when they go stale.",
+      "60-day rolling-origin backtests against naive baselines, plus conformal calibration so the P10 to P90 band actually covers about 80% of outcomes.",
+      "An EV fleet charging planner solved as a min-cost flow under depot grid limits.",
+      "An LLM assistant that turns plain-language requests into tool calls, an MCP server for AI agents, and live drift monitoring.",
+    ],
+    result: "Up to 34% lower forecast error (MAE) than the best naive baseline across all 15 markets. Conformal calibration lifted interval coverage from 43.5% to 78.3%. Scheduling flexible load on the forecast saved EUR 15.6K over 60 days (27.6% lower cost), capturing 90.4% of the perfect-foresight saving.",
+    arch: [["Prices + weather", "15 markets"], ["Daily retrain", "GitHub Actions"], ["Quantile GBM", "P10/P50/P90"], ["Conformal", "calibration"], ["Charging plan", "min-cost flow"]],
+    stack: "Python, scikit-learn, FastAPI, GitHub Actions, LLM tool calling, MCP, Vercel",
+    links: [["Open live demo", "https://gridpulse-ev.vercel.app"], ["View code on GitHub", "https://github.com/Jigyashu789/gridpulse"]],
+    related: ["legal", "forecast"],
+  },
+  {
+    id: "dark", title: "Dark Pattern Buster", kind: "NLP product, live (hackathon winner)", group: "product", live: "https://dark-pattern-buster.vercel.app",
+    x: 120, y: 330, sum: "Web app, API and Chrome extension that flag manipulative shopping-site design: 96.8% accuracy.",
+    problem: "Shopping sites use tricks like fake countdown timers, false scarcity and confirmshaming to push people into purchases they didn't intend.",
+    approach: [
+      "Rebuilt our national-level hackathon project into a deployed product: a web app, a REST API and a Chrome extension.",
+      "A two-stage NLP classifier (TF-IDF word and character n-grams with logistic regression) trained on 2,646 labelled strings and selected by 5-fold cross-validation.",
+      "Ported model inference to JavaScript and parity-tested it against scikit-learn (max error 3e-5), so the same model runs on-device in the extension with no server.",
+      "Vercel serverless functions serve the API, with an SSRF-protected URL scanner.",
+    ],
+    result: "96.8% accuracy for detection and 0.823 macro-F1 across 7 categories, up from 95.1% and 0.794. The original version won the state round of the DBPH Hackathon at MNIT Bhopal and reached the national round at IIT BHU.",
+    arch: [["Web page", "shopping site"], ["Extension", "content script"], ["Classifier", "TF-IDF + LR"], ["On-device", "JS inference"], ["Highlight", "in-page"]],
+    stack: "Python, scikit-learn, NLP, JavaScript, Node.js, Chrome Extensions API, Vercel",
+    links: [["Open live demo", "https://dark-pattern-buster.vercel.app"], ["View code on GitHub", "https://github.com/Jigyashu789/team-all-n-beyond-dbph-hackathon-submission"]],
+    related: ["saas", "legal"],
+  },
+  {
+    id: "quote", title: "QuoteAI", kind: "QLoRA fine-tuning", group: "training", colab: true,
+    x: 395, y: 105, sum: "Fine-tuned Gemma-2B with QLoRA on a free T4: under 1% of parameters trained in about 2 GB of VRAM.",
+    problem: "Fully fine-tuning even a 2-billion-parameter model needs far more GPU memory than a free Colab T4 has.",
+    approach: [
+      "Load Gemma-2B in 4-bit NF4 precision with bitsandbytes, cutting the memory needed for the frozen weights to a fraction.",
+      "Attach LoRA adapters (rank 8) to the attention and MLP layers with PEFT, so under 1% of parameters are trained.",
+      "Supervised fine-tuning with TRL's SFTTrainer: FP16 mixed precision, a cosine learning-rate schedule and paged 8-bit AdamW.",
+      "Compare held-out loss before and after training.",
+    ],
+    result: "A quote-generating model trained end to end in about 2 GB of VRAM on one free T4 GPU, showing the full workflow for adapting an open model on a tight budget.",
+    arch: [["Gemma-2B", "base model"], ["4-bit NF4", "bitsandbytes"], ["LoRA r=8", "PEFT"], ["SFT", "TRL, FP16"], ["Generate", "quotes"]],
+    stack: "Python, PyTorch, Hugging Face Transformers, PEFT, TRL, bitsandbytes",
+    links: [["Run in Colab", "https://colab.research.google.com/github/Jigyashu789/Quote-Q-and-A/blob/main/QuoteQandA.ipynb"], ["View code on GitHub", "https://github.com/Jigyashu789/Quote-Q-and-A"]],
+    related: ["rag"],
+  },
+  {
     id: "rag", title: "Chat with multiple PDFs", kind: "Retrieval-augmented generation", group: "retrieval",
-    x: 175, y: 120, sum: "Ask questions across several PDFs; answers are grounded in retrieved passages.",
+    x: 140, y: 95, sum: "Ask questions across several PDFs; answers are grounded in retrieved passages.",
     problem: "Language models answer from what they memorised during training, so they can't answer questions about your own documents, and they make things up when they try.",
     approach: [
       "Parse each PDF with PyPDF2 and split the text into chunks with LangChain's CharacterTextSplitter, small enough to retrieve precisely.",
@@ -22,27 +87,11 @@ const PROJECTS = [
     arch: [["PDFs", "PyPDF2"], ["Chunks", "TextSplitter"], ["Embeddings", "SentenceTransformer"], ["Vector index", "FAISS"], ["Answer", "Flan-T5"]],
     stack: "Python, LangChain, FAISS, SentenceTransformers, Hugging Face Transformers, Streamlit",
     links: [["View code on GitHub", "https://github.com/Jigyashu789/Chat-with-Pdf"]],
-    related: ["saas", "quote"],
-  },
-  {
-    id: "quote", title: "QuoteAI", kind: "Parameter-efficient fine-tuning", group: "training",
-    x: 395, y: 105, sum: "Fine-tuned Gemma-2B on a single free GPU with LoRA and 4-bit quantization.",
-    problem: "Fully fine-tuning even a 2-billion-parameter model needs far more GPU memory than a free Colab T4 has.",
-    approach: [
-      "Load Gemma-2B in 4-bit precision with BitsAndBytes, cutting the memory needed for the frozen weights to a fraction.",
-      "Attach small LoRA adapters with PEFT, so only a tiny share of parameters is trained.",
-      "Tokenise an English quotes dataset with Hugging Face Datasets for causal language modelling.",
-      "Train with TRL's supervised fine-tuning loop in FP16 mixed precision.",
-    ],
-    result: "A quote-generating model trained end to end on one T4 GPU, showing the full workflow for adapting an open model on a tight budget.",
-    arch: [["Gemma-2B", "base model"], ["4-bit", "BitsAndBytes"], ["LoRA", "PEFT adapters"], ["SFT", "TRL, FP16"], ["Generate", "quotes"]],
-    stack: "Python, Hugging Face Transformers, PEFT, TRL, BitsAndBytes, Datasets",
-    links: [["View code on GitHub", "https://github.com/Jigyashu789/Quote-Q-and-A"]],
-    related: ["rag"],
+    related: ["legal", "quote"],
   },
   {
     id: "saas", title: "AI SaaS platform", kind: "Agents in a product", group: "product",
-    x: 255, y: 250, sum: "Five generative tools and a financial agent behind sign-in and role-based access.",
+    x: 235, y: 245, sum: "Five generative tools and a financial agent behind sign-in and role-based access.",
     problem: "A model in a notebook isn't a product. Users need sign-in, permissions and one place to reach several AI tools.",
     approach: [
       "Built a Next.js web app that bundles five generative tools, including a financial agent for automated insights.",
@@ -56,22 +105,8 @@ const PROJECTS = [
     related: ["rag", "dark"],
   },
   {
-    id: "dark", title: "Dark-pattern detector", kind: "Hackathon winner", group: "product",
-    x: 105, y: 330, sum: "Chrome extension that flags manipulative design on shopping sites.",
-    problem: "Shopping sites use tricks like fake countdown timers and pre-ticked add-ons to push people into purchases they didn't intend.",
-    approach: [
-      "Led a team building a Chrome extension that scans e-commerce pages and highlights dark patterns as you browse.",
-      "Designed it around consumer transparency: show the trick in place, so users can decide for themselves.",
-    ],
-    result: "Won the state-level round of the DBPH Hackathon at MNIT Bhopal and reached the national round at IIT BHU.",
-    arch: [["Web page", "shopping site"], ["Extension", "content script"], ["Detector", "pattern rules"], ["Highlight", "in-page"]],
-    stack: "JavaScript, Chrome Extensions API",
-    links: [["View hackathon repo", "https://github.com/Jigyashu789/Team-All-n-beyond-DBPH-hackathon-submission"]],
-    related: ["saas"],
-  },
-  {
     id: "forecast", title: "Ad-view forecasting", kind: "Internship, Internship Studio", group: "classic",
-    x: 470, y: 290, sum: "Predicting video-ad views; feature engineering lifted accuracy by 25%.",
+    x: 480, y: 290, sum: "Predicting video-ad views; feature engineering lifted accuracy by 25%.",
     problem: "Predict how many views a video ad will get.",
     approach: [
       "Built the pipeline in Python with scikit-learn and Keras, following the internship's structured curriculum.",
@@ -81,7 +116,7 @@ const PROJECTS = [
     arch: [["Ad data", "features"], ["Features", "engineering"], ["Models", "RF vs ANN"], ["Forecast", "views"]],
     stack: "Python, scikit-learn, Keras, pandas",
     links: [],
-    related: ["brain", "fraud"],
+    related: ["brain", "fraud", "gridpulse"],
   },
   {
     id: "brain", title: "Brain tumour detection", kind: "Computer vision", group: "classic",
@@ -108,19 +143,34 @@ const PROJECTS = [
 /* ======================================================================
    Theme, toast, copy
    ====================================================================== */
-const themeBtn = $("#theme");
+const THEMES = ["light", "dark", "green"];
+const THEME_NAMES = { light: "Light", dark: "Dark", green: "Green Tech" };
+const THEME_COLOR = { light: "#EEF1F6", dark: "#0F1830", green: "#030D08" };
+const themeBtns = [...document.querySelectorAll("[data-theme-opt]")];
+function currentTheme() { const t = document.documentElement.dataset.theme; return THEMES.includes(t) ? t : "light"; }
 function syncThemeLabel() {
-  const dark = document.documentElement.dataset.theme === "dark";
-  themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
-  $('meta[name="theme-color"]').content = dark ? "#0F1830" : "#EEF1F6";
+  const t = currentTheme();
+  themeBtns.forEach((b) => b.setAttribute("aria-checked", b.dataset.themeOpt === t));
+  $('meta[name="theme-color"]').content = THEME_COLOR[t];
 }
-function toggleTheme() {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+function setTheme(next, announce) {
+  if (!THEMES.includes(next) || next === currentTheme()) return;
   const apply = () => { document.documentElement.dataset.theme = next; syncThemeLabel(); };
   if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply); else apply();
   try { localStorage.setItem("theme", next); } catch (e) {}
+  if (announce) toast(`${THEME_NAMES[next]} theme`);
 }
-themeBtn.addEventListener("click", toggleTheme);
+function toggleTheme() { setTheme(THEMES[(THEMES.indexOf(currentTheme()) + 1) % THEMES.length], true); }
+themeBtns.forEach((b, i) => {
+  b.addEventListener("click", () => setTheme(b.dataset.themeOpt));
+  b.addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    const n = themeBtns[(i + d + themeBtns.length) % themeBtns.length];
+    n.focus(); setTheme(n.dataset.themeOpt);
+  });
+});
 syncThemeLabel();
 
 const toastEl = $("#toast");
@@ -162,10 +212,11 @@ function tokenize(text) {
 // Hand-written "heads": words that should attend to each other.
 const HEADS = [
   ["jigyashu", "saxena", "he", "engineer"],
-  ["llm", "retrieval", "lora", "fine", "tuned", "models", "agents", "genai", "ml", "ai"],
+  ["llm", "rag", "legal", "assistant", "genai", "ml", "ai"],
+  ["ships", "products", "assistant", "forecaster", "detector", "live"],
+  ["energy", "price", "forecaster"],
   ["graduated", "computer", "science", "vit", "2025"],
-  ["looking", "remote", "role", "european", "team"],
-  ["builds", "applications", "pipelines", "agents", "models"],
+  ["looking", "remote", "role", "ml", "genai"],
 ];
 const stream = $("#stream");
 const attnSvg = $("#attn");
@@ -277,7 +328,7 @@ function drawMap() {
   for (let i = 0; i < 90; i++) el("circle", { cx: 20 + rnd() * 560, cy: 20 + rnd() * 380, r: 1.6, class: "noise" }, map);
 
   // Soft cluster hulls.
-  const hulls = { retrieval: [175, 120, 70], training: [395, 105, 62], product: [185, 290, 115], classic: [515, 280, 105] };
+  const hulls = { retrieval: [178, 122, 78], training: [395, 105, 58], product: [225, 295, 135], classic: [515, 280, 100] };
   for (const k in hulls) {
     const [cx, cy, r] = hulls[k];
     el("ellipse", { cx, cy, rx: r, ry: r * 0.72, class: "cluster", fill: COLORS[k], stroke: COLORS[k] }, map);
@@ -292,6 +343,7 @@ function drawMap() {
   PROJECTS.forEach((p) => {
     const g = el("g", { class: "pt", tabindex: "0", role: "button", "aria-label": `${p.title}: open case study`, "data-id": p.id }, map);
     el("circle", { cx: p.x, cy: p.y, r: 15, class: "halo", stroke: COLORS[p.group] }, g);
+    if (p.live) el("circle", { cx: p.x, cy: p.y, r: 11, class: "live-ring", stroke: COLORS[p.group] }, g);
     el("circle", { cx: p.x, cy: p.y, r: 7, class: "core", fill: COLORS[p.group] }, g);
     const left = p.x > 450;
     el("text", { x: left ? p.x - 14 : p.x + 14, y: p.y + 4.5, "text-anchor": left ? "end" : "start" }, g).textContent = p.title;
@@ -316,6 +368,7 @@ function drawList() {
     b.type = "button"; b.dataset.id = p.id; b.style.setProperty("--c", COLORS[p.group]);
     b.innerHTML = `<span class="p-title"></span><span class="p-sum"></span>`;
     b.querySelector(".p-title").textContent = p.title;
+    if (p.live) b.querySelector(".p-title").insertAdjacentHTML("beforeend", ` <span class="live-tag"><i></i>Live</span>`);
     b.querySelector(".p-sum").textContent = p.sum;
     b.addEventListener("click", () => openCase(p.id));
     b.addEventListener("pointerenter", () => highlight(p.id));
@@ -354,14 +407,14 @@ function openCase(id) {
   const p = PROJECTS.find((x) => x.id === id);
   if (!p) return;
   lastFocus = document.activeElement;
-  $("#case-kind").textContent = p.kind;
+  $("#case-kind").innerHTML = (p.live ? `<span class="live-tag"><i></i>Live</span> ` : "") + esc(p.kind);
   $("#case-title").textContent = p.title;
   let html = `<h3>The problem</h3><p>${esc(p.problem)}</p>`;
   html += `<h3>What I built</h3><ul>${p.approach.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>`;
   if (p.arch) html += `<h3>Architecture</h3><div class="arch">${archSvg(p.arch, COLORS[p.group])}</div>`;
   html += `<h3>Result</h3><p>${esc(p.result)}</p>`;
   html += `<h3>Stack</h3><p class="stack">${esc(p.stack)}</p>`;
-  if (p.links.length) html += `<div class="case-links">${p.links.map(([t, u]) => `<a class="btn primary" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>`;
+  if (p.links.length) html += `<div class="case-links">${p.links.map(([t, u], i) => `<a class="btn${i === 0 ? " primary" : ""}" href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>`;
   $("#case-body").innerHTML = html;
   dlg.showModal();
   dlg.scrollTop = 0;
@@ -373,6 +426,7 @@ dlg.addEventListener("close", () => {
   if (lastFocus) lastFocus.focus();
 });
 $("#case-close").addEventListener("click", closeCase);
+document.querySelectorAll("[data-case]").forEach((b) => b.addEventListener("click", () => openCase(b.dataset.case)));
 dlg.addEventListener("click", (e) => { if (e.target === dlg) closeCase(); });
 if (location.hash.startsWith("#project-")) openCase(location.hash.slice(9));
 
@@ -385,6 +439,7 @@ const pList = $("#palette-list");
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 $("#kbd-hint").textContent = isMac ? "⌘ K" : "Ctrl K";
 const COMMANDS = [
+  { label: "Live projects", hint: "Section", run: () => go("#live") },
   { label: "Work", hint: "Section", run: () => go("#work") },
   { label: "Model card", hint: "Section", run: () => go("#model-card") },
   { label: "How I got here", hint: "Section", run: () => go("#path") },
@@ -394,7 +449,8 @@ const COMMANDS = [
   ...PROJECTS.map((p) => ({ label: p.title, hint: "Case study", run: () => openCase(p.id) })),
   { label: "Download resume", hint: "Opens Google Drive", run: () => window.open("https://drive.google.com/file/d/1XKHQeWyywIQPB4CAOBnjzyPau3JKIYk9/view", "_blank", "noopener") },
   { label: "Copy email address", hint: "Action", run: copyEmail },
-  { label: "Switch theme", hint: "Action", run: toggleTheme },
+  { label: "Switch theme (cycle)", hint: "Action", run: toggleTheme },
+  ...THEMES.map((t) => ({ label: `${THEME_NAMES[t]} theme`, hint: "Theme", run: () => setTheme(t, true) })),
   { label: "GitHub", hint: "Opens github.com", run: () => window.open("https://github.com/Jigyashu789", "_blank", "noopener") },
   { label: "LinkedIn", hint: "Opens linkedin.com", run: () => window.open("https://www.linkedin.com/in/jigyashusaxena", "_blank", "noopener") },
 ];
