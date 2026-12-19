@@ -143,9 +143,9 @@ const PROJECTS = [
 /* ======================================================================
    Theme, toast, copy
    ====================================================================== */
-const THEMES = ["light", "dark", "green"];
-const THEME_NAMES = { light: "Light", dark: "Dark", green: "Green Tech" };
-const THEME_COLOR = { light: "#EEF1F6", dark: "#0F1830", green: "#030D08" };
+const THEMES = ["light", "dark", "green", "ghost"];
+const THEME_NAMES = { light: "Light", dark: "Dark", green: "Green Tech", ghost: "Ghost" };
+const THEME_COLOR = { light: "#EEF1F6", dark: "#0F1830", green: "#030D08", ghost: "#07050A" };
 const themeBtns = [...document.querySelectorAll("[data-theme-opt]")];
 function currentTheme() { const t = document.documentElement.dataset.theme; return THEMES.includes(t) ? t : "light"; }
 function syncThemeLabel() {

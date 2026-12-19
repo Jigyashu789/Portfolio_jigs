@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <script>
-    try { const t = localStorage.getItem("theme"); if (["light", "dark", "green"].includes(t)) document.documentElement.dataset.theme = t;
+    try { const t = localStorage.getItem("theme"); if (["light", "dark", "green", "ghost"].includes(t)) document.documentElement.dataset.theme = t;
       else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark"; } catch (e) {}
   </script>
 </head>
@@ -52,6 +52,9 @@
         </button>
         <button type="button" role="radio" data-theme-opt="green" aria-checked="false" aria-label="Green Tech theme" title="Green Tech">
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4M10 10h4v4h-4z"/></svg>
+        </button>
+        <button type="button" role="radio" data-theme-opt="ghost" aria-checked="false" aria-label="Ghost theme" title="Ghost">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.33-1.75L14.33 21 12 19.25 9.67 21l-2.34-1.75Z"/><path d="M9.5 11h.01M14.5 11h.01"/></svg>
         </button>
       </div>
     </div>
